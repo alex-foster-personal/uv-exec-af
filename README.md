@@ -101,7 +101,7 @@ Delete the script (or the clone). If you used it, also delete the script environ
 - With `UV_LINK_MODE=symlink`, installed packages point into the cache, so pruning or cleaning it can break a running program. Do not use that mode with this helper.
 - No options are passed through to `uv sync`: no extras, extra dependency groups or `--python`. `--no-dev` leaves out the `dev` group.
 - Moving or renaming a script gives it a new environment. Old environments are never deleted for you.
-- macOS is not covered by CI and has not been tested with this copy. Native Windows is not supported.
+- CI runs on Linux only. The tests also passed once by hand on macOS 27. Native Windows is not supported.
 - `uv cache prune --force` skips the lock instead. This helper is for when you would rather not do that.
 
 ## Licence
