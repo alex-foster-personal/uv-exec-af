@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.12.8
+      # a clean machine may lack shellcheck, and may not have pipx's bin directory on PATH
+      - run: pipx environment --value PIPX_BIN_DIR >> "$GITHUB_PATH"
+      - run: uvx --from shellcheck-py==0.11.0.1 shellcheck uv_exec.sh
+      - run: uv run --no-project --with pytest pytest -q -rs tests

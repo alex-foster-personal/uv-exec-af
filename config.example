@@ -1,0 +1,6 @@
+# Copy to ~/.config/uv-exec-af/config (or point UV_EXEC_AF_CONFIG at your copy) and edit.
+# Lines are key=value. No quotes, no ~ or $VARIABLE expansion.
+
+# Where `uv_exec.sh script` keeps its environments. Must be an absolute path.
+# Keep it outside the uv cache: `uv cache prune` may delete environments inside it.
+script_envs=/srv/example/uv-script-envs
