@@ -4,6 +4,8 @@
 
 Started Wed 21 Oct 2026 as a private tool. This public copy was cleaned up and published, with a fresh history, on Wed 23 Dec 2026.
 
+![Cleaning the uv cache fails while a program started with uv run is up, works while the same program started with uv_exec.sh is up, and that program keeps answering.](docs/demo.svg)
+
 ## The problem
 
 `uv run` stays alive as the parent of your program and holds a shared lock on the uv cache until the program exits. `uv cache prune` needs that lock, so next to a service that never exits it waits and then fails. The tests reproduce this for `uv run --script`, `uv run --project` and `uv run --no-sync --frozen --project`.
